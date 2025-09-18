@@ -31,7 +31,7 @@ let
     map parseLine lines;
 
   # parse <OPT>=lib.kernel.(yes|module|no)|lib.kernel.freeform "foo"
-  # style configuration as found in a patch's extraStructuredConfig into
+  # style configuration as found in a patch's structuredExtraConfig into
   # a list of k, v tuples
   parseExtraStructuredConfig =
     config:
@@ -43,10 +43,10 @@ let
   parsePatchConfig =
     {
       extraConfig ? "",
-      extraStructuredConfig ? { },
+      structuredExtraConfig ? { },
       ...
     }:
-    (parseExtraConfig extraConfig) ++ (parseExtraStructuredConfig extraStructuredConfig);
+    (parseExtraConfig extraConfig) ++ (parseExtraStructuredConfig structuredExtraConfig);
 
   # parse CONFIG_<OPT>=[ymn]|"foo" style configuration as found in a config file
   # into a list of k, v tuples
